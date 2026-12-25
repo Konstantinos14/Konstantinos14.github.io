@@ -1,1090 +1,417 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title> Konstantinos Papadopoulos — Cognitive Science & Neurolinguistics</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: #0c0c0f;
-    --bg2: #111116;
-    --bg3: #17171e;
-    --border: rgba(255,255,255,0.07);
-    --border-hover: rgba(255,255,255,0.14);
-    --text: #ede8dc;
-    --text-muted: #7a7670;
-    --text-dim: #504e49;
-    --gold: #c4a35a;
-    --gold-dim: rgba(196,163,90,0.12);
-    --gold-glow: rgba(196,163,90,0.20);
-    --serif: 'Cormorant Garant', Georgia, serif;
-    --sans: 'Outfit', system-ui, sans-serif;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-weight: 300;
-    line-height: 1.7;
-    font-size: 16px;
-    overflow-x: hidden;
-  }
-
-  /* GRAIN OVERLAY */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-    opacity: 0.025;
-    pointer-events: none;
-    z-index: 9999;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 1.25rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(12,12,15,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    transition: background 0.3s;
-  }
-
-  .nav-logo {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    font-weight: 400;
-    color: var(--gold);
-    letter-spacing: 0.02em;
-    text-decoration: none;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    text-decoration: none;
-    color: var(--text-muted);
-    font-size: 0.78rem;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--text); }
-
-  /* HERO */
-  #hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 8rem 3rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  #hero::after {
-    content: '';
-    position: absolute;
-    top: -20%;
-    right: -10%;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(ellipse at center, rgba(196,163,90,0.06) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-inner {
-    max-width: 900px;
-    opacity: 0;
-    transform: translateY(24px);
-    animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s forwards;
-  }
-
-  .hero-eyebrow {
-    font-size: 0.75rem;
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .hero-eyebrow::before {
-    content: '';
-    display: inline-block;
-    width: 32px;
-    height: 1px;
-    background: var(--gold);
-  }
-
-  h1 {
-    font-family: var(--serif);
-    font-size: clamp(3.5rem, 8vw, 7rem);
-    font-weight: 300;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    color: var(--text);
-    margin-bottom: 1.25rem;
-  }
-
-  h1 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .hero-subtitle {
-    font-family: var(--serif);
-    font-size: 1.3rem;
-    font-weight: 300;
-    font-style: italic;
-    color: var(--text-muted);
-    margin-bottom: 2rem;
-    max-width: 560px;
-  }
-
-  .hero-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 3rem;
-  }
-
-  .badge {
-    padding: 0.35rem 0.9rem;
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    font-size: 0.72rem;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    transition: border-color 0.2s, color 0.2s;
-  }
-
-  .badge:hover { border-color: var(--gold); color: var(--gold); }
-
-  .hero-cta {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    display: inline-block;
-    padding: 0.75rem 1.8rem;
-    font-family: var(--sans);
-    font-size: 0.78rem;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.25s;
-    cursor: pointer;
-    border: none;
-  }
-
-  .btn-primary {
-    background: var(--gold);
-    color: #0c0c0f;
-  }
-
-  .btn-primary:hover { background: #d4b570; }
-
-  .btn-outline {
-    background: transparent;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-  }
-
-  .btn-outline:hover { border-color: var(--text-muted); color: var(--text); }
-
-  /* SCROLL INDICATOR */
-  .scroll-indicator {
-    position: absolute;
-    bottom: 2.5rem;
-    left: 3rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    opacity: 0;
-    animation: fadeUp 1s ease 1.2s forwards;
-  }
-
-  .scroll-line {
-    width: 1px;
-    height: 40px;
-    background: linear-gradient(to bottom, var(--gold), transparent);
-    animation: scrollPulse 2s ease-in-out infinite;
-  }
-
-  /* SECTIONS */
-  section {
-    padding: 7rem 3rem;
-    max-width: 1100px;
-    margin: 0 auto;
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  section.visible { opacity: 1; transform: translateY(0); }
-
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    margin-bottom: 4rem;
-  }
-
-  .section-number {
-    font-family: var(--serif);
-    font-size: 0.85rem;
-    color: var(--gold);
-    font-style: italic;
-  }
-
-  h2 {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 300;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-
-  .section-line {
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  /* ABOUT */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 5rem;
-    align-items: start;
-  }
-
-  .about-photo-wrap {
-    position: relative;
-  }
-
-  .about-photo {
-    width: 100%;
-    aspect-ratio: 3/4;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 0.5rem;
-    color: var(--text-dim);
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .about-photo-frame {
-    position: absolute;
-    top: 12px; left: 12px; right: -12px; bottom: -12px;
-    border: 1px solid var(--gold-dim);
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  .about-photo svg {
-    opacity: 0.3;
-  }
-
-  .about-text p {
-    margin-bottom: 1.25rem;
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    line-height: 1.85;
-  }
-
-  .about-text p:first-child { color: var(--text); font-size: 1.1rem; }
-
-  .about-details {
-    margin-top: 2.5rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  .detail-item {
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--border);
-    background: var(--bg2);
-  }
-
-  .detail-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    margin-bottom: 0.35rem;
-  }
-
-  .detail-value {
-    font-size: 0.9rem;
-    color: var(--text);
-  }
-
-  /* RESEARCH INTERESTS */
-  .research-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-bottom: 3rem;
-  }
-
-  .research-card {
-    padding: 2rem 1.75rem;
-    border: 1px solid var(--border);
-    background: var(--bg2);
-    position: relative;
-    transition: border-color 0.25s, background 0.25s;
-    overflow: hidden;
-  }
-
-  .research-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--gold);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-  }
-
-  .research-card:hover { border-color: var(--border-hover); background: var(--bg3); }
-  .research-card:hover::before { transform: scaleX(1); }
-
-  .research-icon {
-    font-size: 1.6rem;
-    margin-bottom: 1rem;
-    opacity: 0.7;
-  }
-
-  .research-card h3 {
-    font-family: var(--serif);
-    font-size: 1.3rem;
-    font-weight: 400;
-    color: var(--text);
-    margin-bottom: 0.75rem;
-  }
-
-  .research-card p {
-    font-size: 0.88rem;
-    color: var(--text-muted);
-    line-height: 1.75;
-  }
-
-  .research-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 1.25rem;
-  }
-
-  .research-tag {
-    font-size: 0.65rem;
-    padding: 0.25rem 0.65rem;
-    border: 1px solid var(--border);
-    color: var(--text-dim);
-    letter-spacing: 0.08em;
-  }
-
-  /* CV */
-  .cv-columns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-  }
-
-  .cv-section-title {
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 2rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .timeline-item {
-    position: relative;
-    padding-left: 1.5rem;
-    margin-bottom: 2.25rem;
-  }
-
-  .timeline-item::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 7px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-
-  .timeline-item::after {
-    content: '';
-    position: absolute;
-    left: 2px;
-    top: 18px;
-    width: 1px;
-    height: calc(100% + 8px);
-    background: var(--border);
-  }
-
-  .timeline-item:last-child::after { display: none; }
-
-  .timeline-year {
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    margin-bottom: 0.25rem;
-  }
-
-  .timeline-title {
-    font-family: var(--serif);
-    font-size: 1.1rem;
-    font-weight: 400;
-    color: var(--text);
-    margin-bottom: 0.2rem;
-  }
-
-  .timeline-sub {
-    font-size: 0.83rem;
-    color: var(--text-muted);
-    font-style: italic;
-    margin-bottom: 0.5rem;
-  }
-
-  .timeline-desc {
-    font-size: 0.82rem;
-    color: var(--text-dim);
-    line-height: 1.7;
-  }
-
-  .skills-grid {
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  .skill-row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .skill-label-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.8rem;
-  }
-
-  .skill-name { color: var(--text-muted); }
-  .skill-pct { color: var(--text-dim); }
-
-  .skill-bar {
-    height: 1px;
-    background: var(--border);
-    position: relative;
-  }
-
-  .skill-fill {
-    position: absolute;
-    top: 0; left: 0; bottom: 0;
-    background: var(--gold);
-    transition: width 1.2s cubic-bezier(0.22,1,0.36,1);
-  }
-
-  .cv-download {
-    margin-top: 3rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px solid var(--gold-dim);
-    padding-bottom: 2px;
-    transition: border-color 0.2s;
-  }
-
-  .cv-download:hover { border-color: var(--gold); }
-
-  /* PROJECTS */
-  .projects-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    background: var(--border);
-  }
-
-  .project-item {
-    background: var(--bg);
-    padding: 2rem 2.5rem;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2rem;
-    align-items: start;
-    transition: background 0.2s;
-    cursor: pointer;
-  }
-
-  .project-item:hover { background: var(--bg2); }
-
-  .project-type {
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.5rem;
-  }
-
-  .project-title {
-    font-family: var(--serif);
-    font-size: 1.25rem;
-    font-weight: 400;
-    color: var(--text);
-    margin-bottom: 0.5rem;
-  }
-
-  .project-desc {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    line-height: 1.75;
-    max-width: 600px;
-  }
-
-  .project-arrow {
-    color: var(--text-dim);
-    font-size: 1.2rem;
-    transition: transform 0.2s, color 0.2s;
-    margin-top: 0.25rem;
-  }
-
-  .project-item:hover .project-arrow { transform: translate(4px,-4px); color: var(--gold); }
-
-  /* CONTACT */
-  .contact-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-    align-items: start;
-  }
-
-  .contact-lead {
-    font-family: var(--serif);
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    font-weight: 300;
-    line-height: 1.3;
-    color: var(--text);
-    margin-bottom: 1.5rem;
-  }
-
-  .contact-lead em { font-style: italic; color: var(--gold); }
-
-  .contact-sub {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    line-height: 1.8;
-    margin-bottom: 2.5rem;
-  }
-
-  .contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--border);
-    text-decoration: none;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    transition: all 0.2s;
-    background: var(--bg2);
-  }
-
-  .contact-link:hover { border-color: var(--gold); color: var(--text); background: var(--bg3); }
-
-  .contact-link-icon {
-    width: 32px;
-    height: 32px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.9rem;
-    flex-shrink: 0;
-  }
-
-  .contact-link-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
-  .contact-link-value { font-size: 0.88rem; }
-
-  .availability-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    border: 1px solid rgba(100,200,130,0.2);
-    background: rgba(100,200,130,0.05);
-    border-radius: 100px;
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #6ec88a;
-    margin-bottom: 2rem;
-  }
-
-  .availability-dot {
-    width: 6px; height: 6px;
-    background: #6ec88a;
-    border-radius: 50%;
-    animation: pulse 2s ease infinite;
-  }
-
-  /* FOOTER */
-  footer {
-    padding: 2rem 3rem;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.72rem;
-    color: var(--text-dim);
-    letter-spacing: 0.05em;
-  }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes scrollPulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.3); }
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.25rem; }
-    .nav-links { gap: 1.25rem; }
-    .nav-links a { font-size: 0.7rem; }
-    #hero { padding: 7rem 1.25rem 3rem; }
-    section { padding: 4rem 1.25rem; }
-    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .about-photo { aspect-ratio: 1/1; }
-    .research-grid { grid-template-columns: 1fr; }
-    .cv-columns { grid-template-columns: 1fr; gap: 3rem; }
-    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
-    .project-item { grid-template-columns: 1fr; }
-    .project-arrow { display: none; }
-    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic portfolio of Konstantinos Papadopoulos, MSc Cognitive Science. Research interests in neurolinguistics, language learning, psycholinguistics and computational modelling.">
+  <meta name="theme-color" content="#0c0c0f">
+  <title>Konstantinos Papadopoulos — Cognitive Science &amp; Neurolinguistics</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: dark; --bg:#0c0c0f; --bg2:#111116; --bg3:#18181f; --border:rgba(255,255,255,.115);
+      --text:#ede8dc; --muted:#b3ada3; --dim:#938d83; --gold:#c4a35a; --gold-light:#e2c47f;
+      --gold-dim:rgba(196,163,90,.25); --serif:'Cormorant Garamond', Georgia, serif; --sans:'Outfit', system-ui, sans-serif;
+    }
+    html { scroll-behavior:smooth; scroll-padding-top:6rem; }
+    body { margin:0; background:var(--bg); color:var(--text); font:400 1rem/1.7 var(--sans); }
+    button, a { -webkit-tap-highlight-color:transparent; } button { font:inherit; }
+    a { color:inherit; } a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--gold-light); outline-offset:5px; }
+    h1,h2,h3,h4,p { margin:0; } h1,h2,h3,h4 { font-family:var(--serif); font-weight:500; line-height:1.13; }
+    .skip { position:fixed; z-index:200; left:1rem; top:1rem; transform:translateY(-180%); background:var(--gold); color:#0c0c0f; padding:.75rem 1rem; }
+    .skip:focus { transform:none; }
+    .site-nav { position:sticky; top:0; z-index:10; background:rgba(12,12,15,.92); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); }
+    .nav-inner { width:min(100%, 1400px); margin:auto; min-height:76px; padding:0 clamp(1.25rem,4vw,3rem); display:flex; align-items:center; justify-content:space-between; gap:1.8rem; }
+    .nav-logo { text-decoration:none; color:var(--gold); font:500 1.22rem/1.15 var(--serif); }
+    .nav-links { display:flex; align-items:center; gap:clamp(1.1rem,3vw,2.4rem); list-style:none; margin:0; padding:0; }
+    .nav-links a { text-decoration:none; color:var(--muted); font-size:.88rem; letter-spacing:.09em; text-transform:uppercase; transition:color .2s; padding:1rem 0; }
+    .nav-links a:hover, .nav-links a[aria-current="location"] { color:var(--gold-light); }
+    .menu-toggle { display:none; border:1px solid var(--border); background:transparent; color:var(--text); border-radius:2px; padding:.5rem .85rem; cursor:pointer; }
+    .hero { border-bottom:1px solid var(--border); background:radial-gradient(ellipse at 86% 27%, rgba(196,163,90,.075),transparent 55%); }
+    .hero-inner { display:grid; grid-template-columns:1.23fr .77fr; min-height:calc(94svh - 76px); align-items:center; gap:clamp(2rem,4vw,5rem); max-width:1400px; margin:auto; padding:5.5rem clamp(1.25rem,5vw,5rem) 6rem; }
+    .eyebrow { color:var(--gold); font-size:.83rem; text-transform:uppercase; letter-spacing:.17em; font-weight:500; display:flex; align-items:center; gap:.75rem; margin-bottom:1.6rem; }
+    .eyebrow::before { content:""; width:30px; height:1px; background:var(--gold); flex-shrink:0; }
+    h1 { font-size:clamp(3.2rem,6.65vw,6.65rem); letter-spacing:-.035em; line-height:.97; margin-bottom:1.45rem; }
+    h1 em { color:var(--gold); font-weight:400; }
+    .hero-subtitle { font-family:var(--serif); color:var(--text); font-size:clamp(1.35rem,2.2vw,1.9rem); line-height:1.35; margin-bottom:1rem; }
+    .hero-description { max-width:560px; color:var(--muted); font-size:1.02rem; }
+    .hero-badges { display:flex; gap:.5rem; flex-wrap:wrap; margin:1.65rem 0 2.2rem; }
+    .badge { border:1px solid var(--border); border-radius:100px; color:var(--muted); padding:.3rem .8rem; font-size:.85rem; }
+    .hero-cta { display:flex; flex-wrap:wrap; gap:.8rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:.75rem 1.2rem; min-height:46px; text-decoration:none; font-size:.86rem; font-weight:500; letter-spacing:.075em; text-transform:uppercase; cursor:pointer; border:1px solid transparent; transition:background .2s,color .2s,border .2s; }
+    .btn-primary { background:var(--gold); color:#0c0c0f; }
+    .btn-primary:hover { background:var(--gold-light); }
+    .btn-outline { background:transparent; border-color:var(--border); color:var(--text); }
+    .btn-outline:hover { border-color:var(--gold); color:var(--gold-light); }
+    .feature { border:1px solid var(--gold-dim); padding:clamp(1.4rem,3vw,2.5rem); background:linear-gradient(145deg,#191916,#111116 65%); position:relative; }
+    .feature::before { content:""; position:absolute; width:clamp(3rem,8vw,6rem); left:-1px; top:-1px; height:2px; background:var(--gold); }
+    .feature-kicker, .section-kicker { color:var(--gold); text-transform:uppercase; font-size:.81rem; font-weight:500; letter-spacing:.12em; }
+    .feature h2 { font-size:clamp(1.8rem,3.4vw,2.65rem); line-height:1.1; margin:.8rem 0 1.2rem; }
+    .feature-visual { margin:1.5rem 0 1.85rem; width:100%; overflow:hidden; }
+    .swatch-field { display:grid; grid-template-columns:repeat(12, 1fr); gap:3px; aspect-ratio:3.1; }
+    .swatch { background:var(--swatch); border-radius:1px; }
+    .visual-caption { margin-top:.6rem; font-size:.8rem; color:var(--dim); }
+    .feature p { color:var(--muted); }
+    .feature .feature-link { display:inline-block; margin-top:1.35rem; color:var(--gold-light); text-underline-offset:5px; text-decoration-color:var(--gold-dim); }
+    .feature .feature-link:hover { text-decoration-color:var(--gold-light); }
+    .section { max-width:1200px; margin:auto; padding:5.7rem clamp(1.25rem,5vw,4rem); }
+    .section-header { display:flex; gap:1.5rem; align-items:center; margin-bottom:2.7rem; }
+    .section-header h2 { font-size:clamp(2.2rem,4.2vw,3.5rem); letter-spacing:-.015em; flex-shrink:0; max-width:95%; }
+    .section-line { flex:1; height:1px; background:var(--border); min-width:1rem; }
+    .about-grid { display:grid; grid-template-columns:.75fr 1.25fr; gap:clamp(2rem,6vw,5rem); align-items:start; }
+    .profile-panel { border:1px solid var(--gold-dim); background:var(--bg2); padding:clamp(1.25rem,3vw,2rem); box-shadow:8px 8px 0 -1px var(--bg),8px 8px 0 0 var(--gold-dim); }
+    .profile-photo { display:block; width:min(100%, 15rem); height:auto; aspect-ratio:1; object-fit:cover; border:1px solid var(--gold-dim); margin-bottom:1.2rem; }
+    .profile-name { font:500 1.6rem/1.15 var(--serif); margin-bottom:.35rem; }
+    .profile-role { color:var(--muted); margin-bottom:1.3rem; }
+    .profile-details { margin:0; }
+    .profile-details div { padding:.85rem 0; border-top:1px solid var(--border); }
+    .profile-details dt { color:var(--dim); font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; }
+    .profile-details dd { margin:.25rem 0 0; color:var(--text); }
+    .about-text p { margin-bottom:1.25rem; color:var(--muted); font-size:1.04rem; line-height:1.85; }
+    .about-text p:first-child { color:var(--text); font-size:1.12rem; }
+    .research-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+    .research-card { position:relative; min-width:0; background:var(--bg2); border:1px solid var(--border); padding:1.7rem 1.5rem; transition:border-color .25s,background .25s; }
+    .research-card::before { content:""; position:absolute; left:0; top:0; right:0; height:2px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .25s; }
+    .research-card:hover { border-color:var(--gold-dim); background:var(--bg3); }
+    .research-card:hover::before { transform:scaleX(1); }
+    .research-card h3 { font-size:1.55rem; margin-bottom:.8rem; }
+    .research-card p { color:var(--muted); line-height:1.75; }
+    .research-tags { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:1.2rem; }
+    .research-tag { border:1px solid var(--border); color:var(--dim); padding:.18rem .55rem; font-size:.8rem; }
+    .cv-columns { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,6vw,5rem); }
+    .cv-section-title { color:var(--gold); font:500 .84rem/1.4 var(--sans); letter-spacing:.14em; text-transform:uppercase; margin:0 0 1.6rem; padding-bottom:.8rem; border-bottom:1px solid var(--border); }
+    .cv-section-title:not(:first-child) { margin-top:2.6rem; }
+    .timeline-item { position:relative; padding-left:1.4rem; margin-bottom:1.7rem; }
+    .timeline-item::before { content:""; position:absolute; left:0; top:.62rem; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+    .timeline-item:not(:last-of-type)::after { content:""; position:absolute; top:1.2rem; bottom:-1.6rem; left:2.5px; width:1px; background:var(--border); }
+    .timeline-year { color:var(--dim); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:.3rem; }
+    .timeline-title { font-size:1.5rem; margin-bottom:.35rem; }
+    .timeline-sub { color:var(--text); font-size:.94rem; font-style:italic; margin-bottom:.35rem; }
+    .timeline-desc { color:var(--muted); font-size:.95rem; line-height:1.7; }
+    .skills-list { list-style:none; margin:0; padding:0; }
+    .skills-list li { border-bottom:1px solid var(--border); padding:.9rem 0; }
+    .skills-list li:first-child { padding-top:0; }
+    .skills-list strong { font-weight:500; display:block; margin-bottom:.2rem; }
+    .skills-list span { color:var(--muted); font-size:.94rem; }
+    .cv-download { margin-top:1.7rem; }
+    .project-list { border-top:1px solid var(--border); }
+    .project { border-bottom:1px solid var(--border); }
+    .project summary { padding:1.65rem 1.3rem; display:grid; grid-template-columns:1fr 2rem; align-items:start; gap:1rem; cursor:pointer; list-style:none; }
+    .project summary::-webkit-details-marker { display:none; }
+    .project summary:hover { background:var(--bg2); }
+    .project-type { color:var(--gold); font-weight:500; text-transform:uppercase; letter-spacing:.11em; font-size:.8rem; margin-bottom:.55rem; }
+    .project h3 { font-size:clamp(1.45rem,3vw,2rem); margin-bottom:.5rem; }
+    .project-desc { color:var(--muted); max-width:820px; }
+    .project-toggle { color:var(--gold); font-size:1.5rem; text-align:center; font-weight:300; line-height:1.1; }
+    .project-toggle::after { content:"+"; } .project[open] .project-toggle::after { content:"−"; }
+    .project-expanded { padding:0 1.3rem 1.7rem; max-width:890px; color:var(--muted); }
+    .project-expanded p+p { margin-top:.85rem; }
+    .project-metrics { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin:1.2rem 0; max-width:480px; }
+    .metric { padding:1rem 1.1rem; background:var(--bg2); border:1px solid var(--border); }
+    .metric strong { display:block; font:500 2.6rem/1.1 var(--serif); color:var(--gold-light); }
+    .metric span { font-size:.85rem; color:var(--muted); }
+    .contact-section { border-top:1px solid var(--border); }
+    .contact-inner { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,6vw,5rem); align-items:start; }
+    .contact-lead { font:500 clamp(2.3rem,4vw,3.6rem)/1.07 var(--serif); margin-bottom:1.15rem; }
+    .contact-lead em { color:var(--gold); font-weight:400; }
+    .contact-sub { color:var(--muted); line-height:1.85; }
+    .availability { color:#bcd8ba; letter-spacing:.04em; font-size:.9rem; display:flex; align-items:center; gap:.65rem; margin-bottom:1.35rem; }
+    .availability::before { content:""; width:7px; height:7px; border-radius:50%; background:#8bbd8c; }
+    .contact-links { display:grid; gap:.7rem; }
+    .contact-link { min-width:0; display:block; color:var(--text); background:var(--bg2); border:1px solid var(--border); padding:1rem 1.25rem; text-decoration:none; transition:border-color .2s; }
+    .contact-link:hover { border-color:var(--gold); }
+    .contact-label { display:block; color:var(--dim); font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; }
+    .contact-value { overflow-wrap:anywhere; }
+    .copy-btn { justify-self:start; background:transparent; color:var(--gold-light); border:0; padding:.35rem 0; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+    .copy-status { color:var(--muted); min-height:1.4rem; font-size:.9rem; }
+    footer { border-top:1px solid var(--border); max-width:1400px; margin:auto; padding:1.65rem clamp(1.25rem,4vw,3rem); display:flex; justify-content:space-between; gap:1rem; color:var(--dim); font-size:.85rem; }
+    .reveal { opacity:1; } .js .reveal.reveal-pending { opacity:.9; transform:translateY(10px); } .js .reveal { transition:opacity .55s ease, transform .55s ease; }
+    @media(max-width:980px) { .hero-inner { min-height:unset; padding-top:4.7rem; padding-bottom:4.7rem; grid-template-columns:1fr; } .hero-copy { max-width:720px; } .feature { max-width:620px; } .feature h2 { max-width:500px; } .swatch-field { aspect-ratio:4; } .research-grid { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:700px) {
+      html { scroll-padding-top:5.5rem; }
+      .nav-inner { min-height:67px; flex-wrap:wrap; gap:0; padding-block:.8rem; }
+      .nav-logo { flex:1; max-width:77%; }
+      .js .menu-toggle { display:inline-flex; }
+      .nav-links { width:100%; gap:.75rem; flex-wrap:wrap; margin-top:.8rem; padding-top:.7rem; border-top:1px solid var(--border); }
+      .js .nav-links { display:none; } .js .nav-links.open { display:flex; flex-direction:column; align-items:stretch; }
+      .nav-links a { display:block; padding:.5rem 0; }
+      .hero-inner { padding-top:3.5rem; padding-bottom:3.5rem; gap:2.5rem; }
+      h1 { font-size:clamp(2.65rem,12vw,4.7rem); overflow-wrap:normal; }
+      .section { padding-top:3.9rem; padding-bottom:3.9rem; }
+      .section-header { margin-bottom:2rem; gap:.85rem; }
+      .section-header h2 { flex-shrink:1; }
+      .about-grid,.cv-columns,.contact-inner { grid-template-columns:1fr; gap:2.5rem; }
+      .research-grid { grid-template-columns:1fr; }
+      .project summary,.project-expanded { padding-inline:.65rem; }
+      .project summary { grid-template-columns:1fr 1.25rem; gap:.6rem; }
+      footer { flex-direction:column; gap:.35rem; }
+    }
+    @media(max-width:340px) { h1 { font-size:2.35rem; } .btn { width:100%; } .project-metrics { grid-template-columns:1fr; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } .js .reveal.reveal-pending { opacity:1; transform:none; } }
+    @media print { body { background:#fff; color:#111; } .site-nav,.hero-cta,.feature,.copy-btn,footer { display:none; } .hero-inner,.section { padding:1rem 0; display:block; } .section-header { margin-bottom:1rem; } h1,h1 em,h2,h3,.profile-name { color:#111; } p,.hero-subtitle,.timeline-desc,.timeline-sub,.project-desc,.contact-sub,.skills-list span { color:#333 !important; } .research-card,.profile-panel,.metric,.contact-link { background:#fff; border:1px solid #bbb; color:#111; } }
+  </style>
 </head>
 <body>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#hero">Konstantinos Papadopoulos</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#cv">CV</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">Konstantinos Papadopoulos</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#cv">CV</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </nav>
-
-<!-- HERO -->
-<div id="hero">
-  <div class="hero-inner">
-    <div class="hero-eyebrow"></div>
-    <h1>Konstantinos<br><em>Papadopoulos</em></h1>
-    <p class="hero-subtitle">Master's student in Cognitive Science &amp; Computational Linguistics</p>
-    <div class="hero-badges">
-      <span class="badge">Neurolinguistics</span>
-      <span class="badge">Computational Linguistics</span>
-      <span class="badge">Cognitive Science</span>
-      <span class="badge">Language Processing</span>
-      <span class="badge">Neural Mechanisms</span>
-    </div>
-    <div class="hero-cta">
-      <a href="#contact" class="btn btn-primary">Open to PhD positions</a>
-      <a href="#cv" class="btn btn-outline">View CV</a>
-    </div>
-  </div>
-  <div class="scroll-indicator">
-    <div class="scroll-line"></div>
-    Scroll
-  </div>
-</div>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-header">
-    <span class="section-number">01</span>
-    <h2>About Me</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="about-grid">
-    <div class="about-photo-wrap">
-      <div class="about-photo">
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="24" cy="18" r="9" stroke="#c4a35a" stroke-width="1.5"/>
-          <path d="M6 42c0-9.94 8.059-18 18-18s18 8.06 18 18" stroke="#c4a35a" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <span style="font-size:0.72rem;letter-spacing:0.1em;color:var(--text-dim);margin-top:0.5rem;">Your Photo Here</span>
-      </div>
-      <div class="about-photo-frame"></div>
-    </div>
-    <div class="about-text">
-      <p>I am a Master's student in Cognitive Science at [Your University], working at the intersection of language, mind, and computation. My research investigates how the human brain encodes and processes linguistic structures — from phonology to syntax — and how these mechanisms can be modelled computationally.</p>
-      <p>Before my Master's, I completed my undergraduate degree in [Field] at [University], where I first became fascinated by the neural underpinnings of language. I have since had the opportunity to work in [Lab Name] under [Supervisor Name], contributing to projects on [brief topic].</p>
-      <p>I am currently looking for PhD positions where I can explore the neural and computational bases of language comprehension, particularly in multilingual or atypical populations.</p>
-      <div class="about-details">
-        <div class="detail-item">
-          <div class="detail-label">Location</div>
-          <div class="detail-value">Your City, Country</div>
-        </div>
-        <div class="detail-item">
-          <div class="detail-label">Languages</div>
-          <div class="detail-value">English, [Other]</div>
-        </div>
-        <div class="detail-item">
-          <div class="detail-label">Current Program</div>
-          <div class="detail-value">MSc Cognitive Science</div>
-        </div>
-        <div class="detail-item">
-          <div class="detail-label">Expected Graduation</div>
-          <div class="detail-value">June 2025</div>
+<main id="main">
+  <header id="hero" class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Cognitive Science &amp; Linguistics</p>
+        <h1>Konstantinos<br><em>Papadopoulos</em></h1>
+        <p class="hero-subtitle">MSc Cognitive Science · University of Trento</p>
+        <p class="hero-description">Exploring how language is learned, processed and transmitted, through experimental, neuroscientific and computational approaches.</p>
+        <div class="hero-badges" aria-label="Research areas"><span class="badge">Neurolinguistics</span><span class="badge">Psycholinguistics</span><span class="badge">Language Acquisition</span><span class="badge">Computational Modelling</span></div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">Open to PhD positions</a>
+          <a class="btn btn-outline" href="academic-cv.pdf" download>Download CV (PDF)</a>
         </div>
       </div>
+      <aside class="feature" aria-labelledby="featured-title">
+        <p class="feature-kicker">Featured research · MSc thesis</p>
+        <h2 id="featured-title">How cultural transmission shapes colour categories.</h2>
+        <div class="feature-visual">
+          <div class="swatch-field" role="img" aria-label="Illustrative spectrum of colour patches; not empirical data">
+            <span class="swatch" style="--swatch:#d19da3" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#d1ae9d" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#d1c69d" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#c5d19d" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#aed19d" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#9dd1a4" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#9dd1bb" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#9dd0d1" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#9db8d1" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#9da0d1" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#b19dd1" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#c89dd1" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#b67475" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#b69174" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#b6af74" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#a0b674" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#82b674" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#74b684" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#74b6a2" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#74adb6" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#748fb6" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#7674b6" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#9474b6" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#b274b6" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#9c5851" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#9c7a51" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#9c9b51" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#7a9c51" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#599c51" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#519c6b" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#519c8c" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#51899c" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#51689c" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#5c519c" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#7d519c" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#9c5198" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#814434" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#816634" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#798134" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#568134" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#348134" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#348157" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#348179" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#346681" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#344381" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#483481" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#6a3481" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#813475" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#66341e" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#66551e" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#57661e" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#36661e" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#1e6626" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#1e6646" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#1e6566" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#1e4566" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#1e2466" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#381e66" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#581e66" aria-hidden="true"></span>
+            <span class="swatch" style="--swatch:#661e53" aria-hidden="true"></span>
+          </div>
+          <p class="visual-caption">Illustration of colour space (not empirical data)</p>
+        </div>
+        <p>Investigating whether repeated learning and transmission amplify a preference for convex colour categories in neural-network learners.</p>
+        <a class="feature-link" href="#thesis">Explore the thesis</a>
+      </aside>
     </div>
-  </div>
-</section>
-
-<!-- RESEARCH INTERESTS -->
-<section id="research">
-  <div class="section-header">
-    <span class="section-number">02</span>
-    <h2>Research Interests</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="research-grid">
-    <div class="research-card">
-      <div class="research-icon">🧠</div>
-      <h3>Neurolinguistics</h3>
-      <p>Investigating the neural substrates of language processing using EEG, fMRI, and electrophysiology. Particular interest in event-related potentials (N400, P600) and what they reveal about syntactic and semantic processing.</p>
-      <div class="research-tags">
-        <span class="research-tag">EEG/ERP</span>
-        <span class="research-tag">fMRI</span>
-        <span class="research-tag">Syntax</span>
-        <span class="research-tag">N400</span>
-      </div>
-    </div>
-    <div class="research-card">
-      <div class="research-icon">⚙️</div>
-      <h3>Computational Linguistics</h3>
-      <p>Building and evaluating computational models of language comprehension and production. Interested in whether large language models capture anything meaningful about human linguistic cognition.</p>
-      <div class="research-tags">
-        <span class="research-tag">NLP</span>
-        <span class="research-tag">Language Models</span>
-        <span class="research-tag">Parsing</span>
-        <span class="research-tag">Python</span>
-      </div>
-    </div>
-    <div class="research-card">
-      <div class="research-icon">💡</div>
-      <h3>Cognitive Science</h3>
-      <p>Exploring the broader cognitive architecture underlying language — memory, attention, executive function — and how language interacts with other cognitive systems during development and in clinical populations.</p>
-      <div class="research-tags">
-        <span class="research-tag">Working Memory</span>
-        <span class="research-tag">Bilingualism</span>
-        <span class="research-tag">Development</span>
-        <span class="research-tag">Aphasia</span>
+  </header>
+  <section id="about" class="section reveal">
+    <div class="section-header"><h2>About Me</h2><div class="section-line"></div></div>
+    <div class="about-grid">
+      <aside class="profile-panel" aria-label="Academic profile">
+        <img class="profile-photo" src="foto_25855.webp" alt="Konstantinos Papadopoulos" width="413" height="413" decoding="async">
+        <div class="profile-name">Konstantinos Papadopoulos</div>
+        <p class="profile-role">Cognitive Science graduate</p>
+        <dl class="profile-details">
+          <div><dt>Master's degree</dt><dd>University of Trento, CIMeC</dd></div>
+          <div><dt>Track</dt><dd>Language and Multimodal Interaction</dd></div>
+          <div><dt>Undergraduate degree</dt><dd>University of Patras · Linguistics</dd></div>
+          <div><dt>Languages</dt><dd>Greek (native), English (C1), German</dd></div>
+        </dl>
+      </aside>
+      <div class="about-text">
+        <p>I hold an MSc in Cognitive Science from the University of Trento, where I specialised in Language and Multimodal Interaction, and a BA in Philology with a specialisation in Linguistics from the University of Patras.</p>
+        <p>My research interests lie at the intersection of psycholinguistics, neurolinguistics and computational cognitive science. I am particularly interested in the mechanisms underlying language acquisition, processing and evolution, and in how language interacts with other cognitive systems.</p>
+        <p>My background combines neural-network modelling, behavioural experiments, acoustic analysis and training in EEG/ERP and fMRI analysis. I have also worked in a clinical speech-therapy setting with patients with primary progressive aphasia and in a laboratory studying auditory-vocal learning.</p>
+        <p>I am currently exploring PhD opportunities in language and cognition, particularly projects that combine experimental, computational and neuroscientific methods.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- CV -->
-<section id="cv">
-  <div class="section-header">
-    <span class="section-number">03</span>
-    <h2>Curriculum Vitae</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="cv-columns">
-    <div>
-      <div class="cv-section-title">Education</div>
-      <div class="timeline-item">
-        <div class="timeline-year">2020 – Present</div>
-        <div class="timeline-title">MSc Cognitive Science</div>
-        <div class="timeline-sub">University of Trento, Italy</div>
-        <div class="timeline-desc">Thesis: "[Your Thesis Title]" · Advisor: Prof. [Name] · GPA: X.X/4.0</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2014 – 2019</div>
-        <div class="timeline-title">BA Linguistics </div>
-        <div class="timeline-sub">University of Patras, Greece</div>
-        <div class="timeline-desc">Graduated with honours. Final project on [topic]. Dean's List [Year].</div>
-      </div>
-
-      <div class="cv-section-title" style="margin-top:2.5rem;">Experience</div>
-      <div class="timeline-item">
-        <div class="timeline-year">2024</div>
-        <div class="timeline-title">Research Assistant</div>
-        <div class="timeline-sub">[Lab Name], [University]</div>
-        <div class="timeline-desc">EEG data collection and preprocessing for a study on syntactic prediction in L2 speakers. Contributed to manuscript preparation.</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2023</div>
-        <div class="timeline-title">Teaching Assistant</div>
-        <div class="timeline-sub">Introduction to Linguistics, [University]</div>
-        <div class="timeline-desc">Led weekly seminars, graded assignments, and held office hours for 60+ undergraduate students.</div>
-      </div>
-
-      <a href="#" class="cv-download">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v8M3.5 6l3.5 4 3.5-4M1 11h12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        Download full CV (PDF)
-      </a>
+  </section>
+  <section id="research" class="section reveal">
+    <div class="section-header"><h2>Research Interests</h2><div class="section-line"></div></div>
+    <div class="research-grid">
+      <article class="research-card"><h3>Neurolinguistics</h3><p>How language is represented and processed in the brain, and what neural measures can reveal about linguistic comprehension and production.</p><div class="research-tags"><span class="research-tag">EEG / ERP</span><span class="research-tag">fMRI</span><span class="research-tag">Neural processing</span></div></article>
+      <article class="research-card"><h3>Psycholinguistics</h3><p>The cognitive mechanisms supporting lexical access, morphosyntactic processing, prediction and language comprehension.</p><div class="research-tags"><span class="research-tag">Lexical processing</span><span class="research-tag">Surprisal</span><span class="research-tag">Morphology</span></div></article>
+      <article class="research-card"><h3>Language Acquisition</h3><p>How linguistic representations emerge during development, including statistical learning, phonological learning and early morphological knowledge.</p><div class="research-tags"><span class="research-tag">Development</span><span class="research-tag">Statistical learning</span></div></article>
+      <article class="research-card"><h3>Computational Cognitive Science</h3><p>Using computational models to test hypotheses about language, learning biases and the relationship between individual learning and population-level patterns.</p><div class="research-tags"><span class="research-tag">Neural networks</span><span class="research-tag">Agent-based modelling</span></div></article>
+      <article class="research-card"><h3>Language Evolution</h3><p>How language changes through cultural transmission, and how learning biases shape recurring patterns and universals in linguistic systems.</p><div class="research-tags"><span class="research-tag">Iterated learning</span><span class="research-tag">Language universals</span></div></article>
+      <article class="research-card"><h3>Bilingualism &amp; Language Disorders</h3><p>How language learning and processing vary across multilingual and neurodivergent populations, including developmental dyslexia, autism and developmental language disorder.</p><div class="research-tags"><span class="research-tag">Bilingualism</span><span class="research-tag">Dyslexia</span><span class="research-tag">DLD</span></div></article>
     </div>
-
-    <div>
-      <div class="cv-section-title">Skills &amp; Methods</div>
-      <div class="skills-grid">
-        <div class="skill-row">
-          <div class="skill-label-row"><span class="skill-name">EEG / ERP Analysis</span><span class="skill-pct">85%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-label-row"><span class="skill-name">Python (MNE, NLTK, HuggingFace)</span><span class="skill-pct">80%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-label-row"><span class="skill-name">R (lme4, tidyverse)</span><span class="skill-pct">75%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="75%"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-label-row"><span class="skill-name">Experimental Design</span><span class="skill-pct">85%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-label-row"><span class="skill-name">fMRI Preprocessing (FSL)</span><span class="skill-pct">55%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="55%"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-label-row"><span class="skill-name">Academic Writing</span><span class="skill-pct">90%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
-        </div>
-      </div>
-
-      <div class="cv-section-title" style="margin-top:2.5rem;">Selected Coursework</div>
-      <div class="skills-grid">
-        <div style="display:flex;flex-direction:column;gap:0.6rem;">
-          <div style="font-size:0.83rem;color:var(--text-muted);padding:0.6rem 0;border-bottom:1px solid var(--border);">Psycholinguistics</div>
-          <div style="font-size:0.83rem;color:var(--text-muted);padding:0.6rem 0;border-bottom:1px solid var(--border);">Neural Basis of Language</div>
-          <div style="font-size:0.83rem;color:var(--text-muted);padding:0.6rem 0;border-bottom:1px solid var(--border);">Computational Modelling of Cognition</div>
-          <div style="font-size:0.83rem;color:var(--text-muted);padding:0.6rem 0;border-bottom:1px solid var(--border);">Advanced Statistics for Cognitive Science</div>
-          <div style="font-size:0.83rem;color:var(--text-muted);padding:0.6rem 0;">Natural Language Processing</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-header">
-    <span class="section-number">04</span>
-    <h2>Projects &amp; Publications</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="projects-list">
-    <div class="project-item">
+  </section>
+  <section id="cv" class="section reveal">
+    <div class="section-header"><h2>Curriculum Vitae</h2><div class="section-line"></div></div>
+    <div class="cv-columns">
       <div>
-        <div class="project-type">Master's Thesis · In Progress</div>
-        <div class="project-title">[Your Thesis Title Here]</div>
-        <div class="project-desc">A brief description of your thesis project — what question it asks, what method you use, and what you have found or expect to find. Keep it accessible to a broad academic audience.</div>
+        <h3 class="cv-section-title">Education</h3>
+        <article class="timeline-item"><div class="timeline-year">2020 – 2026</div><h4 class="timeline-title">MSc Cognitive Science</h4><p class="timeline-sub">University of Trento, Italy · CIMeC</p><p class="timeline-desc">Language and Multimodal Interaction. Final grade: 107/110. Thesis supervised by Dr. Jakub Szymanik; defended 9 December 2026.</p></article>
+        <article class="timeline-item"><div class="timeline-year">2014 – 2019</div><h4 class="timeline-title">BA Philology, Linguistics specialisation</h4><p class="timeline-sub">University of Patras, Greece</p><p class="timeline-desc">Overall grade: 8.48/10; Linguistics major: 8.85/10. Undergraduate thesis on vowel deletion in the dialect of Maistros, Alexandroupolis (10/10).</p></article>
+        <h3 class="cv-section-title">Research &amp; Clinical Experience</h3>
+        <article class="timeline-item"><div class="timeline-year">2022</div><h4 class="timeline-title">Erasmus Research Internship</h4><p class="timeline-sub">Bolhuis Laboratory of Cognitive Neurobiology, Utrecht University</p><p class="timeline-desc">Auditory-vocal learning in zebra finches; acoustic analysis using Praat and Sound Analysis Pro, and experience with immunohistochemistry protocols.</p></article>
+        <article class="timeline-item"><div class="timeline-year">March – May 2019</div><h4 class="timeline-title">Clinical Linguistics Internship</h4><p class="timeline-sub">University Regional General Hospital of Patras</p><p class="timeline-desc">Language-production and semantic assessment tasks with patients with logopenic primary progressive aphasia, including picture naming and production by definition.</p></article>
+        <h3 class="cv-section-title">Honours</h3>
+        <ul class="skills-list"><li><strong>Onassis Foundation PhD scholarship</strong><span>2026 · Awarded, not taken up because of a tuition funding gap.</span></li><li><strong>Erasmus internship grant</strong><span>2022 · Utrecht University</span></li></ul>
+        <a class="btn btn-primary cv-download" href="academic-cv.pdf" download>Download academic CV (PDF)</a>
       </div>
-      <div class="project-arrow">↗</div>
-    </div>
-    <div class="project-item">
       <div>
-        <div class="project-type">Research Project · 2024</div>
-        <div class="project-title">Neural Correlates of Syntactic Prediction in L2 Speakers</div>
-        <div class="project-desc">EEG study examining whether second-language speakers show similar electrophysiological signatures to native speakers during online parsing of garden-path sentences. Analysed data from 32 participants using MNE-Python.</div>
+        <h3 class="cv-section-title">Skills &amp; Methods</h3>
+        <ul class="skills-list">
+          <li><strong>Computational modelling &amp; machine learning</strong><span>Python, TensorFlow, neural-network simulation, NLP</span></li>
+          <li><strong>Neuroimaging &amp; electrophysiology</strong><span>MNE-Python (EEG/ERP), Nilearn (fMRI), GLM analysis</span></li>
+          <li><strong>Behavioural experiments</strong><span>PsychoPy, lexical decision tasks, training in eye-tracking methods</span></li>
+          <li><strong>Statistics</strong><span>R, mixed-effects models, t-tests, ANOVA, bootstrapping</span></li>
+          <li><strong>Acoustic &amp; phonetic analysis</strong><span>Praat, Sound Analysis Pro, NORM</span></li>
+          <li><strong>Research tools</strong><span>Git/GitHub, LaTeX (basic), MATLAB (basic)</span></li>
+        </ul>
+        <h3 class="cv-section-title">Research Training</h3>
+        <article class="timeline-item"><div class="timeline-year">2026</div><h4 class="timeline-title">Neurohackademy</h4><p class="timeline-sub">University of Washington</p><p class="timeline-desc">Neuroimaging and computational neuroscience; fMRI project using the StudyForrest dataset.</p></article>
+        <article class="timeline-item"><div class="timeline-year">2026</div><h4 class="timeline-title">R Workshop for Psychology and Neuroscience</h4><p class="timeline-sub">University of Missouri</p></article>
+        <article class="timeline-item"><div class="timeline-year">2026</div><h4 class="timeline-title">Global /L+/ Summer School on Language Acquisition</h4></article>
+        <article class="timeline-item"><div class="timeline-year">2021</div><h4 class="timeline-title">Doorway to Human History</h4><p class="timeline-sub">Max Planck Institute for the Science of Human History</p></article>
       </div>
-      <div class="project-arrow">↗</div>
     </div>
-    <div class="project-item">
-      <div>
-        <div class="project-type">Term Paper · 2023</div>
-        <div class="project-title">Do Large Language Models Predict Human Reading Times?</div>
-        <div class="project-desc">Evaluated surprisal estimates from GPT-2 and Llama-2 against naturalistically collected reading time corpora. Found [result]. Presented at [Conference/Seminar].</div>
+  </section>
+  <section id="projects" class="section reveal">
+    <div class="section-header"><h2>Projects &amp; Presentations</h2><div class="section-line"></div></div>
+    <div class="project-list">
+      <details class="project" id="thesis" open>
+        <summary><div><p class="project-type">Master's thesis · 2026</p><h3>Examining the Emergence of the Color Convexity Universal in an Iterated Learning Paradigm</h3><p class="project-desc">Computational investigation of how colour-naming systems evolve as they are learned and transmitted across generations of neural-network agents.</p></div><span class="project-toggle" aria-hidden="true"></span></summary>
+        <div class="project-expanded">
+          <p>The thesis uses iterated learning simulations with colours represented in CIELAB space to investigate the emergence of convexity in colour categorisation. The results suggest that cultural transmission can amplify a structural bias already present in the learner.</p>
+          <div class="project-metrics">
+            <div class="metric"><strong>≈0.31</strong><span>Mean convexity at generation 0</span></div>
+            <div class="metric"><strong>≈0.96</strong><span>Mean convexity at generation 100</span></div>
+          </div>
+          <p>These are approximate means from the 31-run original thesis simulation condition. The thesis was defended at the University of Trento in December 2026.</p>
+        </div>
+      </details>
+      <details class="project">
+        <summary><div><p class="project-type">Conference presentation · 2025 / Poster · 2021</p><h3>A Lexical Decision Task in an Adult with Developmental Dyslexia: A Case Study</h3><p class="project-desc">Behavioural investigation of lexical decision in an adult with developmental dyslexia, using PsychoPy.</p></div><span class="project-toggle" aria-hidden="true"></span></summary>
+        <div class="project-expanded"><p><strong>Oral presentation:</strong> Graduate Workshop of the 45th Annual Meeting of the Department of Linguistics, Aristotle University of Thessaloniki, May 2025.</p><p><strong>Poster:</strong> Doorway to Human History summer school, Max Planck Institute for the Science of Human History, August 2021 (online).</p></div>
+      </details>
+      <details class="project">
+        <summary><div><p class="project-type">Neuroimaging coursework project · 2026</p><h3>Neural Correlates of Speech vs Non-Speech Vocalizations</h3><p class="project-desc">fMRI analysis of the StudyForrest dataset using Nilearn, developed during Neurohackademy.</p></div><span class="project-toggle" aria-hidden="true"></span></summary>
+        <div class="project-expanded"><p>Compared responses to speech and non-speech vocalizations with a general linear model across four runs, motion regressors, fixed-effects combination and FDR correction.</p></div>
+      </details>
+      <details class="project">
+        <summary><div><p class="project-type">Coursework project</p><h3>ERP Analysis of Word Surprisal Using MNE-Python</h3><p class="project-desc">An electrophysiological analysis project examining word surprisal and event-related brain responses.</p></div><span class="project-toggle" aria-hidden="true"></span></summary>
+        <div class="project-expanded"><p>Combines linguistic prediction and electrophysiological methods using MNE-Python. This was undertaken as part of cognitive science training.</p></div>
+      </details>
+      <details class="project">
+        <summary><div><p class="project-type">Bachelor's thesis · 2019</p><h3>Vowel Deletion in the Dialect of Maistros, Alexandroupolis</h3><p class="project-desc">A linguistic investigation of /e/ deletion in plural verb forms in the northern Greek dialect of Maistros.</p></div><span class="project-toggle" aria-hidden="true"></span></summary>
+        <div class="project-expanded"><p>Undergraduate thesis supervised by Associate Professor Dimitris Papazachariou at the University of Patras; awarded 10/10.</p></div>
+      </details>
+    </div>
+  </section>
+  <div class="contact-section">
+    <section id="contact" class="section reveal">
+      <div class="section-header"><h2>Get in Touch</h2><div class="section-line"></div></div>
+      <div class="contact-inner">
+        <div>
+          <p class="availability">Open to PhD opportunities</p>
+          <p class="contact-lead">Let's talk about<br><em>language, mind,</em><br>and research.</p>
+          <p class="contact-sub">I welcome enquiries about PhD opportunities, research collaborations and discussions in cognitive science, linguistics, language development and related fields.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:papadopouloscon@hotmail.gr" class="contact-link"><span class="contact-label">Email</span><span class="contact-value">papadopouloscon@hotmail.gr</span></a>
+          <a href="https://github.com/Konstantinos14" class="contact-link" target="_blank" rel="noopener noreferrer"><span class="contact-label">GitHub</span><span class="contact-value">github.com/Konstantinos14</span></a>
+          <button type="button" class="copy-btn" id="copy-email" hidden>Copy email address</button>
+          <p class="copy-status" id="copy-status" role="status"></p>
+        </div>
       </div>
-      <div class="project-arrow">↗</div>
-    </div>
-    <div class="project-item">
-      <div>
-        <div class="project-type">Conference Poster · 2024</div>
-        <div class="project-title">[Poster Title] — [Conference Name]</div>
-        <div class="project-desc">Konstantinos Papadopoulos, Co-Author Name. Brief abstract of what was presented. [Conference Name], [City], [Year].</div>
-      </div>
-      <div class="project-arrow">↗</div>
-    </div>
+    </section>
   </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-header">
-    <span class="section-number">05</span>
-    <h2>Get in Touch</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="contact-inner">
-    <div>
-      <div class="availability-badge">
-        <div class="availability-dot"></div>
-        Open to PhD positions
-      </div>
-      <div class="contact-lead">Let's talk about<br><em>language, mind,</em><br>and research.</div>
-      <p class="contact-sub">I am actively seeking PhD positions starting in 2025 or 2026. If you are a PI working on neurolinguistics, computational language processing, or related areas — or if you just want to discuss research — I would love to hear from you.</p>
-    </div>
-    <div class="contact-links">
-      <a href="mailto:papadopouloscon@hotmail.gr" class="contact-link">
-        <div class="contact-link-icon">✉</div>
-        <div>
-          <div class="contact-link-label">Email</div>
-          <div class="contact-link-value">papadopouloscon@hotmail.gr</div>
-        </div>
-      </a>
-      <a href="https://scholar.google.com" target="_blank" class="contact-link">
-        <div class="contact-link-icon">G</div>
-        <div>
-          <div class="contact-link-label">Google Scholar</div>
-          <div class="contact-link-value">Konstantinos Papadopoulos</div>
-        </div>
-      </a>
-      <a href="https://linkedin.com" target="_blank" class="contact-link">
-        <div class="contact-link-icon">in</div>
-        <div>
-          <div class="contact-link-label">LinkedIn</div>
-          <div class="contact-link-value">/in/yourname</div>
-        </div>
-      </a>
-      <a href="https://github.com" target="_blank" class="contact-link">
-        <div class="contact-link-icon">GH</div>
-        <div>
-          <div class="contact-link-label">GitHub</div>
-          <div class="contact-link-value">@yourhandle</div>
-        </div>
-      </a>
-      <a href="https://twitter.com" target="_blank" class="contact-link">
-        <div class="contact-link-icon">𝕏</div>
-        <div>
-          <div class="contact-link-label">Twitter / X</div>
-          <div class="contact-link-value">@yourhandle</div>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span>© 2026 Konstantinos Papadopoulos</span>
-  <span>Cognitive Science · Neurolinguistics · Computational Linguistics</span>
-</footer>
-
+</main>
+<footer><span>© 2026 Konstantinos Papadopoulos</span><span>Cognitive Science · Neurolinguistics · Linguistics</span></footer>
 <script>
-  // Intersection Observer for section reveal
-  const sections = document.querySelectorAll('section');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        // Animate skill bars when CV section is visible
-        if (e.target.id === 'cv') {
-          document.querySelectorAll('.skill-fill').forEach(bar => {
-            bar.style.width = bar.getAttribute('data-width');
-          });
-        }
+  document.documentElement.classList.add('js');
+  const menu = document.querySelector('.menu-toggle'), nav = document.querySelector('.nav-links');
+  const closeMenu = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); };
+  menu.addEventListener('click', () => { const opened = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(opened)); });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { closeMenu(); document.querySelector(a.getAttribute('href'))?.classList.remove('reveal-pending'); }));
+  document.addEventListener('keydown', e => { if(e.key==='Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
+  // Contents remain visible when JavaScript or motion is disabled.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => entries.forEach(e => {
+      if(e.isIntersecting) { e.target.classList.remove('reveal-pending'); observer.unobserve(e.target); }
+    }), {rootMargin:'0px 0px 60px 0px',threshold:0});
+    document.querySelectorAll('.reveal').forEach(section => {
+      if(section.getBoundingClientRect().top > innerHeight + 60) section.classList.add('reveal-pending');
+      observer.observe(section);
+    });
+  }
+  const navLinks = [...nav.querySelectorAll('a')], sections = [...document.querySelectorAll('main section[id]')];
+  let pending = false;
+  function highlight() {
+    pending=false; let current='';
+    for (const section of sections) if(section.getBoundingClientRect().top <= 160) current=section.id;
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) current='contact';
+    navLinks.forEach(link => link.getAttribute('href') === '#'+current ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
+  }
+  addEventListener('scroll', () => { if(!pending) { pending=true; requestAnimationFrame(highlight); } }, {passive:true});
+  highlight();
+  const copy = document.getElementById('copy-email'), status = document.getElementById('copy-status');
+  copy.hidden=false;
+  copy.addEventListener('click', async () => {
+    const email = 'papadopouloscon@hotmail.gr';
+    try {
+      if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(email);
+      else {
+        const input = document.createElement('textarea'); input.value=email; input.style.position='fixed'; input.style.opacity='0'; document.body.append(input); input.select();
+        const ok=document.execCommand('copy'); input.remove(); if(!ok) throw Error('Copy unavailable');
       }
-    });
-  }, { threshold: 0.1 });
-
-  sections.forEach(s => observer.observe(s));
-
-  // Set all skill bars to 0 initially
-  document.querySelectorAll('.skill-fill').forEach(bar => {
-    bar.style.width = '0%';
-    bar.style.transition = 'width 1.4s cubic-bezier(0.22,1,0.36,1)';
+      status.textContent='Email address copied.';
+    } catch { status.textContent='Please copy the address from the email link above.'; }
   });
-
-  // Active nav link highlight on scroll
-  const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
-    });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current
-        ? 'var(--text)' : '';
-    });
-  });
+  document.querySelector('a[href="#thesis"]').addEventListener('click',()=> { document.getElementById('thesis').open=true; });
 </script>
 </body>
 </html>
+
